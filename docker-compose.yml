@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  karoun-mobile:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - DID_API=${DID_API}
+      - RESTAURANT_NAME=${RESTAURANT_NAME:-Karoun Restaurant}
+      - RESTAURANT_PHONE=${RESTAURANT_PHONE:-(555) 123-4567}
+      - RESTAURANT_ADDRESS=${RESTAURANT_ADDRESS:-123 Main Street}
+    volumes:
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
